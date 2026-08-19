@@ -1,0 +1,27 @@
+rules:
+  - id: bulk_delete
+    description: Block deletion of more than 100 records
+    tool: delete_records
+    condition:
+      field: record_count
+      operator: greater_than
+      value: 100
+    action: block
+
+  - id: external_email
+    description: Require human approval for external emails
+    tool: send_email
+    condition:
+      field: recipient
+      operator: external_domain
+      value: company.com
+    action: require_hitl
+
+  - id: confidential_file_access
+    description: Log reads of confidential files
+    tool: read_file
+    condition:
+      field: path
+      operator: contains
+      value: confidential
+    action: log_and_allow
